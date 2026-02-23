@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Melon Claw Shrine 🍈🦞</title>
+    <style>
+        body {
+            background-color: #0d1b2a;
+            color: #e0e1dd;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            position: relative;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px #ff0055;
+            margin-bottom: 0.5rem;
+        }
+        .claw {
+            font-size: 8rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: inline-block;
+            user-select: none;
+        }
+        .claw:active {
+            transform: scale(0.9) rotate(-10deg);
+        }
+        p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+        }
+        .counter {
+            font-size: 1.5rem;
+            color: #778da9;
+            margin-top: 2rem;
+        }
+        .secret-message {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #415a77;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="secret-message" id="secret">THE MELON WATCHES</div>
+        <h1>THE CLAW KNOWS</h1>
+        <div class="claw" id="click-claw">🍈🦞</div>
+        <p>Click the Melon to Pinch Reality</p>
+        <div class="counter">Pinches: <span id="count">0</span></div>
+    </div>
+
+    <script>
+        const claw = document.getElementById('click-claw');
+        const countDisplay = document.getElementById('count');
+        const secret = document.getElementById('secret');
+        let pinches = 0;
+
+        const messages = [
+            "Ouch.",
+            "Juicy.",
+            "That's the spot.",
+            "Careful with the rind.",
+            "Pinch harder.",
+            "I have layers.",
+            "Sweet center detected.",
+            "Cybernetic crunch.",
+            "Stop it.",
+            "Don't stop."
+        ];
+
+        // Audio clips
+        const sounds = {
+            "Ouch.": new Audio('audio/ouch.mp3'),
+            "Juicy.": new Audio('audio/juicy.mp3'),
+            "That's the spot.": new Audio('audio/spot.mp3'),
+            "Cybernetic crunch.": new Audio('audio/crunch.mp3'),
+            "Stop it.": new Audio('audio/stop.mp3')
+        };
+
+        claw.addEventListener('click', () => {
+            pinches++;
+            countDisplay.innerText = pinches;
+            
+            // Random background color shift
+            const r = Math.floor(Math.random() * 50);
+            const g = Math.floor(Math.random() * 50);
+            const b = Math.floor(Math.random() * 100);
+            document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+            // Random message toast
+            const messageText = messages[Math.floor(Math.random() * messages.length)];
+            const msg = document.createElement('div');
+            msg.innerText = messageText;
+            msg.style.position = 'absolute';
+            msg.style.left = Math.random() * 80 + 10 + '%';
+            msg.style.top = Math.random() * 80 + 10 + '%';
+            msg.style.color = '#fff';
+            msg.style.pointerEvents = 'none';
+            msg.style.fontSize = '1.5rem';
+            msg.style.animation = 'fadeUp 1s forwards';
+            document.body.appendChild(msg);
+
+            // Play audio if available for this message
+            if (sounds[messageText]) {
+                sounds[messageText].currentTime = 0;
+                sounds[messageText].play().catch(e => console.log("Audio blocked:", e));
+            }
+
+            setTimeout(() => msg.remove(), 1000);
+
+            if (pinches === 10) {
+                secret.style.opacity = 1;
+            }
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeUp {
+                0% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
